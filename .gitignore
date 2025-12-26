@@ -1,5 +1,5 @@
-# Virtual environments
-myenv/
+# Python virtual environments
+Fastapi/myenv/
 venv/
 env/
 .venv/
@@ -8,6 +8,14 @@ env/
 __pycache__/
 *.pyc
 
-# OS files
+# Node / frontend
+node_modules/
+Fastapi/frontend/node_modules/
+
+# macOS
 .DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
 
