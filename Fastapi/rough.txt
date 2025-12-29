@@ -1,0 +1,24 @@
+youtube link: https://www.youtube.com/watch?v=Rf9jbnzt2UU&list=PLsyeobzWxl7qF4ASwCZZDXor_Y0YJ3Qfc&index=2
+
+
+
+Debug:
+Error: 
+Invalid options object. Dev Server has been initialized using an options object that does not match the API schema. - options.allowedHosts[0] should be a non-empty string.
+
+Debug: 
+link: https://stackoverflow.com/questions/70374005/invalid-options-object-dev-server-has-been-initialized-using-an-options-object
+
+Here is a workaround. Delete "proxy": "http://localhost:6000". Install package http-proxy-middleware with command npm install http-proxy-middleware --save. Create a file setupProxy.js inside your src folder or the root of your folder. Add these lines inside:
+
+const { createProxyMiddleware } = require('http-proxy-middleware');
+
+module.exports = function(app) {
+  app.use(
+    '/api',
+    createProxyMiddleware({
+      target: 'http://localhost:6000',
+      changeOrigin: true,
+    })
+  );
+};
